@@ -43,6 +43,13 @@ All screenshots use synthetic demo data (`tools/demo_seed`) and contain no real 
 
 ![FAB Copilot AI Decision dashboard with synthetic demo data](docs/assets/ai-decision-dashboard.png)
 
+## Engineering Highlights
+
+- **Data-layer performance fix** — reduced a local synthetic `/overview/kpi` benchmark from ~296s to ~1.6s via time-window filtering, MongoDB compound indexes, deliberate aggregation-stage ordering, and a short-TTL cache layer.
+- **Structured AI decision support** — root-cause hypotheses, recommended actions, risk level, and evidence-aware diagnosis returned through a stable backend JSON contract the frontend renders directly.
+- **Rule-based fallback** — the public demo still produces deterministic anomaly analysis when no LLM key is configured, so the dashboard stays functional without external AI services.
+- **SECS/GEM-ready interface** — MQTT `machine.state` events keep the event contract replaceable; a production integration would swap the synthetic publisher, not the dashboard or API contract.
+
 ## Architecture
 
 ```mermaid
